@@ -1,0 +1,95 @@
+import { useEffect } from 'react';
+import { MONTHS, PROFILE } from './data/budget';
+import { useStore, type Tab } from './store';
+import { Icon, type IconName } from './components/Icon';
+import { Mois } from './screens/Mois';
+import { Tendances } from './screens/Tendances';
+import { Impots } from './screens/Impots';
+import { Eco } from './screens/Eco';
+import { AlertSheet, FullSheet } from './overlays/Sheets';
+import { Scan } from './overlays/Scan';
+import { Onboarding } from './overlays/Onboarding';
+
+const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'mois', label: 'Le mois', icon: 'tabMois' },
+  { id: 'tend', label: 'Tendances', icon: 'tabTend' },
+  { id: 'impots', label: 'Impôts', icon: 'tabImp' },
+  { id: 'eco', label: 'Éco', icon: 'tabEco' },
+];
+const TITLES: Record<Tab, string> = { mois: '', tend: 'Tendances', impots: 'Impôts', eco: 'Économie' };
+
+export default function App() {
+  const { s, set } = useStore();
+  const title = s.tab === 'mois' ? MONTHS[s.month].label : TITLES[s.tab];
+  const goTab = (t: Tab) => { set({ tab: t }); window.scrollTo({ top: 0 }); };
+
+  useEffect(() => { document.title = `${title} · Signal`; }, [title]);
+
+  const monthNav = s.tab === 'mois' && (
+    <>
+      <button onClick={() => s.month > 0 && set({ month: s.month - 1, alert: null })} aria-label="Mois précédent" disabled={s.month === 0} className="arrow" style={{ marginLeft: 4, opacity: s.month > 0 ? 1 : 0.3 }}><Icon name="chevL" size={14} /></button>
+      <button onClick={() => s.month < 2 && set({ month: s.month + 1, alert: null })} aria-label="Mois suivant" disabled={s.month === 2} className="arrow" style={{ opacity: s.month < 2 ? 1 : 0.3 }}><Icon name="chevR" size={14} /></button>
+    </>
+  );
+  const themeBtn = (
+    <button onClick={() => set({ mode: s.mode === 'sombre' ? 'clair' : 'sombre' })} className="glass round" aria-label={s.mode === 'sombre' ? 'Passer en mode clair' : 'Passer en mode sombre'}>
+      <Icon name={s.mode === 'sombre' ? 'sun' : 'moon'} size={18} sw={2} />
+    </button>
+  );
+  const avatar = <button onClick={() => set({ sheet: 'prof' })} className="glass hl round" aria-label="Profil et réglages">{PROFILE.initial}</button>;
+
+  return (
+    <div className="app">
+      {/* Ordinateur : barre du haut */}
+      <header className="topnav">
+        <div className="in">
+          <div className="brand"><i aria-hidden="true"><Icon name="pulse" size={18} sw={2.6} /></i>Signal</div>
+          <nav aria-label="Navigation principale">
+            <div className="seg">
+              {TABS.map((t) => <button key={t.id} aria-pressed={s.tab === t.id} aria-current={s.tab === t.id ? 'page' : undefined} onClick={() => goTab(t.id)}>{t.label}</button>)}
+            </div>
+          </nav>
+          <div className="actions">
+            <button onClick={() => set({ scan: 'viseur' })} className="glass ticket"><Icon name="scan" size={18} sw={2} />Ticket</button>
+            {themeBtn}
+            {avatar}
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile : grand titre */}
+      <header className="mheader">
+        <div className="in">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><h1>{title}</h1>{monthNav}</div>
+          <div style={{ display: 'flex', gap: 8 }}>{themeBtn}{avatar}</div>
+        </div>
+      </header>
+
+      <main className="main">
+        <div className="page-title"><h1>{s.tab === 'mois' ? `${title} 2026` : title}</h1>{monthNav}</div>
+        {s.tab === 'mois' && <Mois />}
+        {s.tab === 'tend' && <Tendances />}
+        {s.tab === 'impots' && <Impots />}
+        {s.tab === 'eco' && <Eco />}
+      </main>
+
+      {/* Mobile : barre d'onglets flottante + scanner */}
+      <div className="tabbar-wrap">
+        <nav aria-label="Navigation" className="glass tabbar">
+          {TABS.map((t) => (
+            <button key={t.id} onClick={() => goTab(t.id)} aria-current={s.tab === t.id ? 'page' : undefined}>
+              <Icon name={t.icon} size={22} sw={2} />{t.label}
+            </button>
+          ))}
+        </nav>
+        <button onClick={() => set({ scan: 'viseur' })} aria-label="Scanner un ticket de caisse" className="glass scanbtn"><Icon name="scan" size={24} sw={2} /></button>
+      </div>
+
+      {s.toast && <div role="status" className="glass sh toast"><Icon name="check" size={16} sw={3} style={{ color: 'var(--mint)' }} />{s.toast}</div>}
+      {s.alert && <AlertSheet />}
+      {s.sheet && <FullSheet />}
+      {s.scan && <Scan />}
+      {s.onb >= 0 && <Onboarding />}
+    </div>
+  );
+}
