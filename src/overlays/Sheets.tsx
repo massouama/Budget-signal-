@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { Label, Progress, Sep, Stepper } from '../components/ui';
 import { CalList } from '../screens/Mois';
 import { useDialog, useMonth } from '../hooks';
+import { InstallRow } from '../components/Install';
 
 export function CloseX({ onClick }: { onClick: () => void }) {
   return (
@@ -219,6 +220,7 @@ function Profil() {
           </div>
         ))}
       </div>
+      <InstallRow />
       <button onClick={() => set({ sheet: null, onb: 0 })} className="card bd link center" style={{ display: 'block', width: '100%', marginTop: 24, borderRadius: 22, padding: '14px 16px', fontWeight: 400 }}>Revoir la présentation</button>
     </>
   );

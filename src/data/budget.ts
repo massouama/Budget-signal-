@@ -3,7 +3,7 @@
  * L'équipe data peut remplacer ce fichier par des données réelles
  * en respectant les mêmes types.
  */
-import { fmt, rep, type Tone } from '../lib/format';
+import { fmt, nbsp, rep, type Tone } from '../lib/format';
 
 export type AlertKind = 'bolt' | 'copy' | 'trend' | 'bag';
 export type AlertId = 'energie' | 'assurance' | 'abos' | 'rentree';
@@ -82,33 +82,33 @@ export const MONTHS: Month[] = [
   {
     label: 'Septembre', spent: 3690, statement: 'La rentrée a pesé,\ncomme chaque année.', tickets: 5, alerts: ['rentree'],
     cats: { Logement: 1250, Courses: 460, Shopping: 620, 'Énergie': 96, Loisirs: 250, Restaurants: 200, Transports: 210, Assurances: 77, Abonnements: 86, 'Santé': 90, Divers: 351 },
-    syn: (b) => [
+    syn: (b) => ([
       `En septembre, vous avez dépensé 3 690 €, ${vsBudget(3690, b)}.`,
       "L'écart vient surtout de la rentrée : 620 € de shopping au lieu de 360 € habituellement. C'est saisonnier : septembre 2025 avait suivi le même schéma.",
       'Vos abonnements augmentent discrètement : 86 € ce mois-ci, contre 71 € en mars, sans nouvel abonnement.',
       'Le reste de vos dépenses est dans vos habitudes, et votre épargne progresse de 150 €.',
-    ],
+    ]).map(nbsp),
   },
   {
     label: 'Octobre', spent: 3380, statement: 'Un mois calme,\ndans vos habitudes.', tickets: 7, alerts: [],
     cats: { Logement: 1250, Courses: 425, Shopping: 350, 'Énergie': 96, Loisirs: 240, Restaurants: 230, Transports: 190, Assurances: 77, Abonnements: 94, 'Santé': 70, Divers: 358 },
-    syn: (b) => [
+    syn: (b) => ([
       `En octobre, vous avez dépensé 3 380 €, ${vsBudget(3380, b)}.`,
       'Aucun écart notable : vos grandes catégories sont proches de leurs habitudes.',
       'Seul point discret : vos abonnements passent de 86 € à 94 €. Une hausse de prix, pas un nouvel abonnement.',
       "Votre épargne progresse de 150 €. À venir en novembre : la régularisation annuelle d'énergie.",
-    ],
+    ]).map(nbsp),
   },
   {
     label: 'Novembre', spent: 3512, statement: "Un mois normal,\nsauf l'énergie.", tickets: 6, alerts: ['energie', 'assurance', 'abos'],
     cats: { Logement: 1250, Courses: 412, Shopping: 380, 'Énergie': 318, Loisirs: 240, Restaurants: 210, Transports: 186, Assurances: 115, Abonnements: 94, 'Santé': 65, Divers: 242 },
-    syn: (b) => [
+    syn: (b) => ([
       `En novembre, vous avez dépensé 3 512 €, ${vsBudget(3512, b)}.`,
       "Presque tout l'écart vient d'une seule ligne : la régularisation annuelle d'énergie, 318 € au lieu de 96 €. Sans elle, vous auriez dépensé 3 290 €.",
       "Deux points méritent un regard : votre assurance habitation semble prélevée deux fois (38,40 €), et vos abonnements coûtent 23 € de plus par mois qu'en mars, sans nouvel abonnement.",
       "Bonne nouvelle : vos courses baissent légèrement (412 € contre 430 € d'habitude) et votre épargne progresse de 150 €.",
       "À venir : les fêtes. L'an dernier, décembre avait dépassé le budget de 820 €.",
-    ],
+    ]).map(nbsp),
   },
 ];
 

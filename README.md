@@ -19,6 +19,24 @@ npm run build     # version de production dans dist/
 npm run preview   # sert la version de production
 ```
 
+## Installer Signal comme une app (iPhone, Android, ordinateur)
+
+Signal est une **web app installable** (PWA). Une fois ajoutée à l'écran d'accueil, elle s'ouvre comme une app : plein écran, sans barre du navigateur, avec son icône, et elle marche aussi hors ligne.
+
+- **iPhone / iPad** : ouvrir le lien dans Safari, toucher Partager, puis « Sur l'écran d'accueil ».
+- **Android** : ouvrir le lien dans Chrome, puis « Installer l'application ». L'app propose aussi un bouton « Installer ».
+- **Ordinateur (Chrome, Edge)** : cliquer sur l'icône d'installation dans la barre d'adresse.
+
+Un appui long sur l'icône propose deux raccourcis : « Scanner un ticket » et « Mes impôts ».
+
+L'installation demande que l'app soit servie en **HTTPS**. Il faut donc la mettre en ligne. Le plus simple avec un dépôt privé :
+
+1. aller sur [vercel.com](https://vercel.com) (ou Netlify) et se connecter avec GitHub ;
+2. importer le dépôt `Budget-signal-` : Vite est détecté tout seul (commande `npm run build`, dossier `dist`) ;
+3. ouvrir le lien `https://….vercel.app` obtenu sur le téléphone, puis installer.
+
+Chaque `git push` met le site à jour automatiquement.
+
 ## Ce que contient l'app
 
 | Onglet | Contenu |
@@ -49,8 +67,11 @@ src/
   overlays/      Alerte, feuilles (synthèse, à venir, épargne, profil), scanner, présentation
   components/    Icônes et composants d'interface
   store.tsx      État de l'application et sauvegarde locale
+  pwa.ts         Installation sur l'écran d'accueil et service worker
   hooks.ts       Hooks partagés
   styles.css     Thèmes clair et sombre, typographie de type Apple, mise en page
+public/
+  manifest.webmanifest, sw.js, icons/   Web app installable et mode hors ligne
 ```
 
 ## Brancher les vraies données

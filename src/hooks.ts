@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { installMode, subscribeInstall, type InstallMode } from './pwa';
 import { MONTHS } from './data/budget';
 import { useStore } from './store';
 
@@ -38,4 +39,11 @@ export function useMedia(query: string) {
     return () => mq.removeEventListener('change', on);
   }, [query]);
   return m;
+}
+
+/** État d'installation de la web app, mis à jour quand le navigateur propose l'installation. */
+export function useInstall() {
+  const [mode, setMode] = useState<InstallMode>(installMode);
+  useEffect(() => subscribeInstall(() => setMode(installMode())), []);
+  return mode;
 }

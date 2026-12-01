@@ -32,10 +32,11 @@ export interface State {
   added: boolean;           // ticket scanné ajouté
   src: Source;
   notif: Record<NotifKey, boolean>;
+  installHidden: boolean;   // carte « Installer Signal » masquée
 }
 
 const KEY = 'signal:v1';
-const PERSISTED = ['onb', 'seen', 'mode', 'budget', 'added', 'src', 'notif'] as const;
+const PERSISTED = ['onb', 'seen', 'mode', 'budget', 'added', 'src', 'notif', 'installHidden'] as const;
 
 function initial(): State {
   const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
@@ -43,12 +44,17 @@ function initial(): State {
     onb: 0, tab: 'mois', month: 2, sheet: null, alert: null, scan: null, seen: {}, mode: prefersDark ? 'sombre' : 'clair',
     toast: '', period: '12m', cat: 'total', bar: null, extra: 200, ecoSeg: 'prix', ecoOpen: null, fiscOpen: null,
     perAmt: 1000, donAmt: 100, budget: 3300, added: false, src: 'demo',
-    notif: { ecarts: true, faibles: true, echeances: true },
+    notif: { ecarts: true, faibles: true, echeances: true }, installHidden: false,
   };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') for (const k of PERSISTED) if (k in saved) (base as unknown as Record<string, unknown>)[k] = saved[k];
   } catch { /* stockage indisponible : on garde les valeurs par défaut */ }
+  // Raccourcis de l'icône d'app : ?tab=impots, ?action=scan
+  const q = new URLSearchParams(window.location.search);
+  const tab = q.get('tab');
+  if (tab === 'mois' || tab === 'tend' || tab === 'impots' || tab === 'eco') { base.tab = tab; if (base.onb >= 0) base.onb = -1; }
+  if (q.get('action') === 'scan') { base.scan = 'viseur'; if (base.onb >= 0) base.onb = -1; }
   return base;
 }
 
@@ -82,6 +88,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.className = s.mode;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.mode === 'sombre' ? '#16171B' : '#F3F1EC');
+    document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.setAttribute('content', s.mode === 'sombre' ? 'black' : 'default');
   }, [s.mode]);
 
   const value = useMemo(() => ({ s, set, flash }), [s, set, flash]);

@@ -12,3 +12,6 @@ export type Tone = 'peach' | 'blue' | 'mint' | 'lav' | 'sun' | 'gray';
 export const fill = (t: Tone) => `var(--${t}F)`;
 export const ink = (t: Tone) => `var(--${t})`;
 export const soft = (t: Tone) => `var(--${t}S)`;
+
+/** Empêche les retours à la ligne au milieu des montants (« 3 512 € »). */
+export const nbsp = (s: string) => s.replace(/(\d) (\d{3})/g, '$1 $2').replace(/ (€|%)/g, ' $1');

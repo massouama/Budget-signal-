@@ -5,6 +5,7 @@ import { useStore } from '../store';
 import { Icon, type IconName } from '../components/Icon';
 import { Chevron, Progress, Sep, Tile } from '../components/ui';
 import type { TrendCat } from '../data/trends';
+import { InstallCard } from '../components/Install';
 
 const KIND_ICON: Record<AlertKind, IconName> = { bolt: 'bolt', copy: 'copy', trend: 'trend', bag: 'bag' };
 const CATMAP: Record<string, TrendCat> = { Courses: 'courses', 'Énergie': 'energie', Loisirs: 'loisirs', Abonnements: 'abos' };
@@ -36,6 +37,8 @@ export function Mois() {
   });
 
   return (
+    <>
+    <InstallCard />
     <div className="cols">
       <div>
         <div className="center hero-left" style={{ marginTop: 8 }}>
@@ -139,6 +142,7 @@ export function Mois() {
         </button>
       </div>
     </div>
+    </>
   );
 }
 
