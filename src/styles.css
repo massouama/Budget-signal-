@@ -266,4 +266,4 @@ html.resuming body::after { content: ''; position: fixed; inset: 0; z-index: 999
 .splash-name { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
 .splash.logo .splash-line, .splash.out .splash-line { opacity: 0; transform: translateY(-50%) scaleX(.6); }
 .splash.logo .splash-logo, .splash.out .splash-logo { opacity: 1; transform: none; }
-.splash.out { opacity: 0; transition: opacity .45s ease; }
+.splash.out { opacity: 0; transition: opacity .6s ease; }
