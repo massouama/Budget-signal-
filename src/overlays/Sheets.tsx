@@ -3,7 +3,7 @@ import { ALERTS, CAL, PROFILE, SAVINGS } from '../data/budget';
 import { fmt } from '../lib/format';
 import { useStore, type NotifKey, type Source } from '../store';
 import { Icon } from '../components/Icon';
-import { Label, Progress, Sep, Stepper } from '../components/ui';
+import { Chevron, Label, Progress, Sep, Stepper } from '../components/ui';
 import { CalList } from '../screens/Mois';
 import { useDialog, useMonth } from '../hooks';
 import { InstallRow } from '../components/Install';
@@ -188,21 +188,22 @@ function Profil() {
         <p className="t2" style={{ marginTop: 10 }}>{PROFILE.name}</p>
         <p className="sh sec" style={{ marginTop: 2 }}>{PROFILE.situation}</p>
       </div>
-      <Label>Budget</Label>
+      <Label>Mes réponses</Label>
       <div className="card list bd" style={{ borderRadius: 22 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 8px 8px 16px' }}>
           <span>Budget mensuel</span>
           <Stepper value={fmt(s.budget)} onMinus={() => set({ budget: Math.max(2000, s.budget - 50) })} onPlus={() => set({ budget: Math.min(5000, s.budget + 50) })} />
         </div>
         <Sep />
-        <KV k="Revenus du mois" v={`${fmt(PROFILE.income)} €`} />
-      </div>
-      <Label>Données</Label>
-      <div className="card list bd" style={{ borderRadius: 22 }}>
-        <KV k="Source" v={src[s.src]} />
+        <button onClick={() => set({ sheet: null, onb: 1, onbEdit: true })} className="row" style={{ minHeight: 48 }}>
+          <span className="grow">Source des données</span><span className="sec">{src[s.src]}</span><Chevron />
+        </button>
         <Sep />
-        <KV k="Tickets scannés" v={`${tickets} ce mois`} />
+        <button onClick={() => set({ sheet: null, onb: 1, onbEdit: true })} className="row link" style={{ minHeight: 48, fontWeight: 400 }}>
+          <span className="grow">Modifier mes réponses</span>
+        </button>
       </div>
+      <p className="fn sec note">Revenus du mois : {fmt(PROFILE.income)} € · {tickets} tickets scannés ce mois</p>
       <Label>Apparence</Label>
       <div role="group" aria-label="Thème" className="seg">
         <button aria-pressed={s.mode === 'clair'} onClick={() => set({ mode: 'clair' })} style={{ height: 34, fontSize: 15 }}>Clair</button>
@@ -221,7 +222,7 @@ function Profil() {
         ))}
       </div>
       <InstallRow />
-      <button onClick={() => set({ sheet: null, onb: 0 })} className="card bd link center" style={{ display: 'block', width: '100%', marginTop: 24, borderRadius: 22, padding: '14px 16px', fontWeight: 400 }}>Revoir la présentation</button>
+      <button onClick={() => set({ sheet: null, onb: 0, onbEdit: false })} className="card bd link center" style={{ display: 'block', width: '100%', marginTop: 24, borderRadius: 22, padding: '14px 16px', fontWeight: 400 }}>Revoir la présentation</button>
     </>
   );
 }

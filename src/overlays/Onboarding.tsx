@@ -13,16 +13,26 @@ const SOURCES: [Source, string, string, boolean][] = [
 export function Onboarding() {
   const { s, set, flash } = useStore();
   const step = s.onb;
+  const editing = s.onbEdit;
+  const close = () => set({ onb: -1, onbEdit: false });
   const next = () => {
-    if (step >= 2) { set({ onb: -1, tab: 'mois' }); flash(`Bienvenue, ${PROFILE.name}`); }
-    else set({ onb: step + 1 });
+    if (step < 2) { set({ onb: step + 1 }); return; }
+    if (editing) { close(); set({ sheet: 'prof' }); flash('Réponses enregistrées'); }
+    else { set({ onb: -1, tab: 'mois' }); flash(`Bienvenue, ${PROFILE.name}`); }
   };
 
   return (
-    <section role="dialog" aria-modal="true" aria-label="Présentation de Signal" className="onb">
+    <section role="dialog" aria-modal="true" aria-label={editing ? 'Modifier mes réponses' : 'Présentation de Signal'} className="onb">
       <div className="in">
-        <div style={{ height: 44, display: 'flex', justifyContent: 'flex-end' }}>
-          {step < 2 && <button onClick={() => set({ onb: -1 })} className="bd link" style={{ height: 44, fontWeight: 400 }}>Passer</button>}
+        <div style={{ height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          {step > 0 ? (
+            <button onClick={() => set({ onb: step - 1 })} className="bd link" style={{ height: 44, display: 'flex', alignItems: 'center', gap: 4, fontWeight: 400, marginLeft: -6 }}>
+              <Icon name="chevL" size={18} sw={2.6} />Retour
+            </button>
+          ) : <span />}
+          {editing
+            ? <button onClick={() => { close(); set({ sheet: 'prof' }); }} className="bd link" style={{ height: 44, fontWeight: 400 }}>Fermer</button>
+            : step < 2 && <button onClick={close} className="bd link" style={{ height: 44, fontWeight: 400 }}>Passer</button>}
         </div>
 
         <div style={{ flex: '1 1 auto', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0' }}>
@@ -80,7 +90,7 @@ export function Onboarding() {
         <div aria-hidden="true" style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 20 }}>
           {[0, 1, 2].map((i) => <span key={i} style={{ width: i === step ? 22 : 8, height: 8, borderRadius: 999, background: i === step ? 'var(--text)' : 'var(--track)', transition: 'width .2s' }} />)}
         </div>
-        <button onClick={next} className="btn primary" style={{ flex: '0 0 52px', height: 52 }}>{step === 2 ? 'Commencer' : 'Continuer'}</button>
+        <button onClick={next} className="btn primary" style={{ flex: '0 0 52px', height: 52 }}>{step < 2 ? 'Continuer' : editing ? 'Enregistrer' : 'Commencer'}</button>
       </div>
     </section>
   );

@@ -11,6 +11,7 @@ export type NotifKey = 'ecarts' | 'faibles' | 'echeances';
 
 export interface State {
   onb: number;              // étape de présentation, -1 = terminée
+  onbEdit: boolean;         // questionnaire rouvert depuis le profil (réponses modifiables)
   tab: Tab;
   month: number;            // 0 = septembre … 2 = novembre
   sheet: Sheet;
@@ -41,7 +42,7 @@ const PERSISTED = ['onb', 'seen', 'mode', 'budget', 'added', 'src', 'notif', 'in
 function initial(): State {
   const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const base: State = {
-    onb: 0, tab: 'mois', month: 2, sheet: null, alert: null, scan: null, seen: {}, mode: prefersDark ? 'sombre' : 'clair',
+    onb: 0, onbEdit: false, tab: 'mois', month: 2, sheet: null, alert: null, scan: null, seen: {}, mode: prefersDark ? 'sombre' : 'clair',
     toast: '', period: '12m', cat: 'total', bar: null, extra: 200, ecoSeg: 'prix', ecoOpen: null, fiscOpen: null,
     perAmt: 1000, donAmt: 100, budget: 3300, added: false, src: 'demo',
     notif: { ecarts: true, faibles: true, echeances: true }, installHidden: false,
