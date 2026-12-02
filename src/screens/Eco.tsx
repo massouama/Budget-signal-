@@ -41,7 +41,7 @@ export function Eco() {
           <div>
             <div className="card mt20 center" style={{ borderRadius: 22, padding: '18px 16px' }}>
               <p className="sh sec">Dette publique · fin juin 2026</p>
-              <p className="num" style={{ marginTop: 2, fontSize: 40, lineHeight: '46px', fontWeight: 700 }}>{ETAT.dette}<span style={{ fontSize: 22, fontWeight: 600, color: 'var(--text2)' }}> Md€</span></p>
+              <p className="num" style={{ marginTop: 2, fontSize: 34, lineHeight: '40px', fontWeight: 700 }}>{ETAT.dette}<span style={{ fontSize: 19, fontWeight: 600, color: 'var(--text2)' }}> Md€</span></p>
               <p className="sh num strong" style={{ marginTop: 2, color: 'var(--peach)' }}>{ETAT.dettePib}</p>
             </div>
             <div className="num" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12, marginTop: 12 }}>

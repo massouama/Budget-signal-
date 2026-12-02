@@ -11,6 +11,7 @@ import { Scan } from './overlays/Scan';
 import { Onboarding } from './overlays/Onboarding';
 import { LockScreen } from './overlays/Lock';
 import { Splash } from './overlays/Splash';
+import { MonthPicker } from './overlays/MonthPicker';
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'mois', label: 'Le mois', icon: 'tabMois' },
@@ -84,13 +85,23 @@ export default function App() {
       {/* Mobile : grand titre */}
       <header className="mheader">
         <div className="in">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><h1>{title}</h1>{monthNav}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            {s.tab === 'mois'
+              ? <button onClick={() => set({ picker: true })} className="month-btn" aria-label={`${title} 2026, choisir un mois`}><h1>{title}</h1><Icon name="chevD" size={14} sw={3} style={{ color: 'var(--text2)' }} /></button>
+              : <h1>{title}</h1>}
+            {monthNav}
+          </div>
           <div style={{ display: 'flex', gap: 8 }}>{themeBtn}{avatar}</div>
         </div>
       </header>
 
       <main className="main">
-        <div className="page-title"><h1>{s.tab === 'mois' ? `${title} 2026` : title}</h1>{monthNav}</div>
+        <div className="page-title">
+          {s.tab === 'mois'
+            ? <button onClick={() => set({ picker: true })} className="month-btn" aria-label={`${title} 2026, choisir un mois`}><h1>{title} 2026</h1><Icon name="chevD" size={16} sw={3} style={{ color: 'var(--text2)' }} /></button>
+            : <h1>{title}</h1>}
+          {monthNav}
+        </div>
         {s.tab === 'mois' && <Mois />}
         {s.tab === 'tend' && <Tendances />}
         {s.tab === 'impots' && <Impots />}
@@ -112,6 +123,7 @@ export default function App() {
       {s.toast && <div role="status" className="glass sh toast"><Icon name="check" size={16} sw={3} style={{ color: 'var(--mint)' }} />{s.toast}</div>}
       {s.alert && <AlertSheet />}
       {s.sheet && <FullSheet />}
+      {s.picker && <MonthPicker />}
       {s.scan && <Scan />}
       {s.onb >= 0 && <Onboarding />}
       {s.locked && <LockScreen waitFor={splash} />}

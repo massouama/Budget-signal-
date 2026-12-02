@@ -26,8 +26,8 @@ export function Tendances() {
 
       <div style={{ marginTop: 22, minHeight: 76 }}>
         <p className="c2 sec strong" style={{ letterSpacing: '.04em' }}>{t.cap}</p>
-        <p className="num" style={{ marginTop: 2, fontSize: wide ? 48 : 34, lineHeight: wide ? '56px' : '40px', fontWeight: 700, letterSpacing: '.011em' }}>
-          {t.big}<span style={{ fontSize: wide ? 26 : 20, fontWeight: 600, color: 'var(--text2)' }}> €</span>
+        <p className="num" style={{ marginTop: 2, fontSize: wide ? 38 : 30, lineHeight: wide ? '44px' : '36px', fontWeight: 700, letterSpacing: '.011em' }}>
+          {t.big}<span style={{ fontSize: wide ? 21 : 17, fontWeight: 600, color: 'var(--text2)' }}> €</span>
         </p>
         <p className="fn sec num">{t.sub}</p>
       </div>

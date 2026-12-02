@@ -5,6 +5,7 @@ type Def = { body: ReactNode; fill?: boolean; sw?: number };
 const D: Record<string, Def> = {
   chevR: { body: <path d="M9 18l6-6-6-6" />, sw: 3 },
   chevL: { body: <path d="M15 18l-6-6 6-6" />, sw: 3 },
+  chevD: { body: <path d="M6 9l6 6 6-6" />, sw: 3 },
   close: { body: <path d="M6 6l12 12M18 6L6 18" />, sw: 3 },
   check: { body: <path d="M5 12l5 5 9-10" />, sw: 2.8 },
   minus: { body: <path d="M5 12h14" />, sw: 2.8 },

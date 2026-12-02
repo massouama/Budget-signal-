@@ -71,7 +71,7 @@ export function Impots() {
             <div className="c2 sec num" aria-hidden="true" style={{ display: 'flex', justifyContent: 'space-between' }}><span>0 €</span><span>1 000 €</span></div>
             <div className="center" style={{ marginTop: 18 }}>
               <p className="sh sec">Sur 100 € gagnés en plus, vous gardez</p>
-              <p className="num" style={{ marginTop: 2, fontSize: wide ? 56 : 48, lineHeight: wide ? '62px' : '54px', fontWeight: 700, color: 'var(--mint)' }}>{per100} €</p>
+              <p className="num" style={{ marginTop: 2, fontSize: wide ? 46 : 40, lineHeight: wide ? '52px' : '46px', fontWeight: 700, color: 'var(--mint)' }}>{per100} €</p>
             </div>
             <div aria-hidden="true" className="stack" style={{ marginTop: 12 }}>
               <div style={{ width: `${per100}%`, background: 'var(--mintS)' }} /><div style={{ flex: '1 1 auto', background: 'var(--peachS)' }} />
