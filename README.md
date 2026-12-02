@@ -29,13 +29,11 @@ Signal est une **web app installable** (PWA). Une fois ajoutée à l'écran d'ac
 
 Un appui long sur l'icône propose deux raccourcis : « Scanner un ticket » et « Mes impôts ».
 
-L'installation demande que l'app soit servie en **HTTPS**. Il faut donc la mettre en ligne. Le plus simple avec un dépôt privé :
+L'installation demande que l'app soit servie en **HTTPS**. Elle est mise en ligne automatiquement sur **GitHub Pages** à chaque `git push` sur `main` (voir `.github/workflows/deploy.yml`) :
 
-1. aller sur [vercel.com](https://vercel.com) (ou Netlify) et se connecter avec GitHub ;
-2. importer le dépôt `Budget-signal-` : Vite est détecté tout seul (commande `npm run build`, dossier `dist`) ;
-3. ouvrir le lien `https://….vercel.app` obtenu sur le téléphone, puis installer.
-
-Chaque `git push` met le site à jour automatiquement.
+- adresse : `https://massouama.github.io/Budget-signal-/` ;
+- à activer une fois : *Settings → Pages → Source : GitHub Actions* ;
+- sur un compte GitHub gratuit, Pages n'est disponible que pour un dépôt **public**.
 
 ## Ce que contient l'app
 
