@@ -13,7 +13,7 @@ function FaceGlyph() {
 }
 
 /** Écran de verrouillage : l'app reste floutée tant que Face ID n'a pas reconnu la personne. */
-export function LockScreen() {
+export function LockScreen({ waitFor = false }: { waitFor?: boolean }) {
   const { s, set } = useStore();
   const [failed, setFailed] = useState(false);
   const pending = useRef<AbortController | null>(null);
@@ -30,13 +30,15 @@ export function LockScreen() {
     if (ok) set({ locked: false }); else if (!auto) setFailed(true);
   };
 
+  // Face ID se lance tout seul, une fois l'animation d'ouverture terminée.
   useEffect(() => {
-    if (tried.current) return;
+    if (tried.current || waitFor) return;
     tried.current = true;
-    const id = window.setTimeout(() => { void unlock(true); }, 350);
-    return () => { window.clearTimeout(id); pending.current?.abort(); };
+    const id = window.setTimeout(() => { void unlock(true); }, 250);
+    return () => { window.clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [waitFor]);
+  useEffect(() => () => pending.current?.abort(), []);
 
   const reset = () => {
     try { localStorage.removeItem('signal:v1'); } catch { /* ignoré */ }

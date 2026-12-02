@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { MONTHS, PROFILE } from './data/budget';
 import { useStore, type Tab } from './store';
 import { Icon, type IconName } from './components/Icon';
@@ -10,6 +10,7 @@ import { AlertSheet, FullSheet } from './overlays/Sheets';
 import { Scan } from './overlays/Scan';
 import { Onboarding } from './overlays/Onboarding';
 import { LockScreen } from './overlays/Lock';
+import { Splash } from './overlays/Splash';
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'mois', label: 'Le mois', icon: 'tabMois' },
@@ -21,6 +22,9 @@ const TITLES: Record<Tab, string> = { mois: '', tend: 'Tendances', impots: 'Imp�
 
 export default function App() {
   const { s, set } = useStore();
+  // Animation d'ouverture : seulement au lancement, pas au retour après un changement de thème.
+  const [splash, setSplash] = useState(() => !(window as Window & { __resuming?: boolean }).__resuming);
+  const endSplash = useCallback(() => setSplash(false), []);
   const title = s.tab === 'mois' ? MONTHS[s.month].label : TITLES[s.tab];
   const goTab = (t: Tab) => { set({ tab: t }); document.querySelector('.app')?.scrollTo({ top: 0 }); };
 
@@ -110,7 +114,8 @@ export default function App() {
       {s.sheet && <FullSheet />}
       {s.scan && <Scan />}
       {s.onb >= 0 && <Onboarding />}
-      {s.locked && <LockScreen />}
+      {s.locked && <LockScreen waitFor={splash} />}
+      {splash && <Splash onDone={endSplash} />}
     </div>
   );
 }
