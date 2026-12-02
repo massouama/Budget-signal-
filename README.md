@@ -52,6 +52,8 @@ Autres éléments :
 
 Les préférences (thème, budget, alertes vues, présentation passée) sont gardées dans le navigateur (`localStorage`).
 
+**Verrouillage Face ID / biométrique** : à activer dans Profil → Sécurité. Il utilise WebAuthn : le téléphone vérifie le visage ou l'empreinte lui-même, l'app ne reçoit que « reconnu » ou « refusé ». C'est un verrou local de démonstration, sans serveur.
+
 ## Organisation du code
 
 ```

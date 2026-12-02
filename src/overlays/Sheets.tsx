@@ -7,6 +7,7 @@ import { Chevron, Label, Progress, Sep, Stepper } from '../components/ui';
 import { CalList } from '../screens/Mois';
 import { useDialog, useMonth, useSwipeDown } from '../hooks';
 import { InstallRow } from '../components/Install';
+import { SecurityRow } from './Security';
 
 /** Poignée en haut de la feuille : on la tire vers le bas pour fermer (un toucher ferme aussi). */
 export function Grabber({ onClose }: { onClose: () => void }) {
@@ -219,6 +220,7 @@ function Profil() {
         </button>
       </div>
       <p className="fn sec note">Revenus du mois : {fmt(PROFILE.income)} € · {tickets} tickets scannés ce mois</p>
+      <SecurityRow />
       <Label>Apparence</Label>
       <div role="group" aria-label="Thème" className="seg">
         <button aria-pressed={s.mode === 'clair'} onClick={() => set({ mode: 'clair' })} style={{ height: 34, fontSize: 15 }}>Clair</button>

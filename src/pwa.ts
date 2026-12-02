@@ -20,7 +20,16 @@ export function setupPwa() {
   window.addEventListener('appinstalled', () => { deferred = null; notify(); });
 
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        // Vérifie s'il existe une nouvelle version à chaque retour dans l'app.
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      }).catch(() => {});
+    });
+    // Quand une nouvelle version prend la main, on recharge pour l'afficher.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; window.location.reload(); } });
   }
 }
 

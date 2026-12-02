@@ -9,6 +9,7 @@ import { Eco } from './screens/Eco';
 import { AlertSheet, FullSheet } from './overlays/Sheets';
 import { Scan } from './overlays/Scan';
 import { Onboarding } from './overlays/Onboarding';
+import { LockScreen } from './overlays/Lock';
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'mois', label: 'Le mois', icon: 'tabMois' },
@@ -21,9 +22,20 @@ const TITLES: Record<Tab, string> = { mois: '', tend: 'Tendances', impots: 'Imp�
 export default function App() {
   const { s, set } = useStore();
   const title = s.tab === 'mois' ? MONTHS[s.month].label : TITLES[s.tab];
-  const goTab = (t: Tab) => { set({ tab: t }); window.scrollTo({ top: 0 }); };
+  const goTab = (t: Tab) => { set({ tab: t }); document.querySelector('.app')?.scrollTo({ top: 0 }); };
 
   useEffect(() => { document.title = `${title} · Signal`; }, [title]);
+
+  // Reverrouille quand on revient dans l'app après plus d'une minute ailleurs.
+  useEffect(() => {
+    let hiddenAt = 0;
+    const on = () => {
+      if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+      else if (s.lockOn && s.lockCred && hiddenAt && Date.now() - hiddenAt > 60_000) set({ locked: true });
+    };
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, [s.lockOn, s.lockCred, set]);
 
   const monthNav = s.tab === 'mois' && (
     <>
@@ -90,6 +102,7 @@ export default function App() {
       {s.sheet && <FullSheet />}
       {s.scan && <Scan />}
       {s.onb >= 0 && <Onboarding />}
+      {s.locked && <LockScreen />}
     </div>
   );
 }

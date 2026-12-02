@@ -1,5 +1,5 @@
 /* Signal — service worker : l'app s'ouvre même sans réseau. */
-const CACHE = 'signal-v2';
+const CACHE = 'signal-v3';
 
 const CORE = ['./', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
@@ -31,7 +31,7 @@ self.addEventListener('fetch', (e) => {
   // Pages : réseau d'abord (pour avoir la dernière version), cache si hors ligne.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./', copy)); return res; })
         .catch(() => caches.match('./', { ignoreVary: true })),
     );

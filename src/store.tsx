@@ -35,10 +35,13 @@ export interface State {
   src: Source;
   notif: Record<NotifKey, boolean>;
   installHidden: boolean;   // carte « Installer Signal » masquée
+  lockOn: boolean;          // verrouillage Face ID / biométrique activé
+  lockCred: string;         // identifiant de la clé biométrique
+  locked: boolean;          // app actuellement verrouillée
 }
 
 const KEY = 'signal:v1';
-const PERSISTED = ['onb', 'seen', 'mode', 'budget', 'added', 'src', 'notif', 'installHidden'] as const;
+const PERSISTED = ['onb', 'seen', 'mode', 'budget', 'added', 'src', 'notif', 'installHidden', 'lockOn', 'lockCred'] as const;
 
 function initial(): State {
   const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
@@ -47,11 +50,13 @@ function initial(): State {
     toast: '', period: '12m', cat: 'total', bar: null, extra: 200, ecoSeg: 'prix', ecoOpen: null, fiscOpen: null,
     perAmt: 1000, donAmt: 100, budget: 3300, added: false, src: 'demo',
     notif: { ecarts: true, faibles: true, echeances: true }, installHidden: false,
+    lockOn: false, lockCred: '', locked: false,
   };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && typeof saved === 'object') for (const k of PERSISTED) if (k in saved) (base as unknown as Record<string, unknown>)[k] = saved[k];
   } catch { /* stockage indisponible : on garde les valeurs par défaut */ }
+  base.locked = base.lockOn && !!base.lockCred;   // verrouillée à l'ouverture
   // Raccourcis de l'icône d'app : ?tab=impots, ?action=scan
   const q = new URLSearchParams(window.location.search);
   const tab = q.get('tab');

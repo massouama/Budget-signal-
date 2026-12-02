@@ -24,8 +24,9 @@ export function useDialog(onClose: () => void) {
     ref.current?.focus();
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') closeRef.current(); };
     window.addEventListener('keydown', k);
-    document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', k); document.body.style.overflow = ''; prev?.focus?.(); };
+    const app = document.querySelector('.app') as HTMLElement | null;
+    if (app) app.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', k); if (app) app.style.overflow = ''; prev?.focus?.(); };
   }, []);
   return ref;
 }
