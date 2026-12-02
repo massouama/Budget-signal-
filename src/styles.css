@@ -259,11 +259,11 @@ html.resuming body::after { content: ''; position: fixed; inset: 0; z-index: 999
 
 /* ───────── Animation d'ouverture ───────── */
 .splash { position: fixed; inset: 0; z-index: 95; background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.splash-line { position: absolute; left: 0; top: 50%; transform: translateY(-50%); overflow: visible; transition: opacity .35s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.splash-line { position: absolute; left: 0; top: 50%; transform: translateY(-50%); overflow: visible; transition: opacity .55s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
 .splash-dot { fill: var(--blue); filter: drop-shadow(0 0 6px var(--blue)); }
-.splash-logo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; transform: scale(.86); transition: opacity .4s ease, transform .55s cubic-bezier(.2, .9, .25, 1.15); }
+.splash-logo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; transform: scale(.86); transition: opacity .6s ease, transform .85s cubic-bezier(.2, .9, .25, 1.15); }
 .splash-tile { width: 84px; height: 84px; border-radius: 22px; background: var(--btn); color: var(--btnT); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
 .splash-name { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
 .splash.logo .splash-line, .splash.out .splash-line { opacity: 0; transform: translateY(-50%) scaleX(.6); }
 .splash.logo .splash-logo, .splash.out .splash-logo { opacity: 1; transform: none; }
-.splash.out { opacity: 0; transition: opacity .32s ease; }
+.splash.out { opacity: 0; transition: opacity .45s ease; }

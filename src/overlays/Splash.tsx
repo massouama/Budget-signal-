@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Durées de l'animation d'ouverture (ms). */
-const DRAW = 1050;   // la ligne traverse l'écran
-const LOGO = 650;    // le logo apparaît
-const OUT = 320;     // l'écran d'ouverture s'efface
+const DRAW = 1900;   // la ligne traverse l'écran
+const LOGO = 1000;   // le logo apparaît
+const OUT = 450;     // l'écran d'ouverture s'efface
 export const SPLASH_TOTAL = DRAW + LOGO + OUT;
 
 /** Le battement du logo (M3 12h4 l3-7 4 14 3-7h4) placé au centre d'une ligne qui traverse l'écran. */
