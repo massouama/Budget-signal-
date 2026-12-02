@@ -3,6 +3,7 @@ import type { AlertId } from './data/budget';
 import type { Period, TrendCat } from './data/trends';
 import type { EcoSeg } from './data/eco';
 import { applyTheme } from './theme';
+import { isIos, isStandalone } from './pwa';
 
 export type Tab = 'mois' | 'tend' | 'impots' | 'eco';
 export type Sheet = 'syn' | 'cal' | 'ep' | 'prof' | null;
@@ -41,6 +42,7 @@ export interface State {
 }
 
 const KEY = 'signal:v1';
+const RESUME = 'signal:resume';
 const PERSISTED = ['onb', 'seen', 'mode', 'budget', 'added', 'src', 'notif', 'installHidden', 'lockOn', 'lockCred'] as const;
 
 function initial(): State {
@@ -57,6 +59,16 @@ function initial(): State {
     if (saved && typeof saved === 'object') for (const k of PERSISTED) if (k in saved) (base as unknown as Record<string, unknown>)[k] = saved[k];
   } catch { /* stockage indisponible : on garde les valeurs par défaut */ }
   base.locked = base.lockOn && !!base.lockCred;   // verrouillée à l'ouverture
+  // Retour après un rechargement dû au changement de thème : même écran, pas de nouveau Face ID.
+  try {
+    const r = JSON.parse(sessionStorage.getItem(RESUME) || 'null');
+    sessionStorage.removeItem(RESUME);
+    if (r && Date.now() - r.at < 10_000) {
+      base.tab = r.tab; base.month = r.month; base.sheet = r.sheet; base.locked = false;
+      const y = Number(r.scroll) || 0;
+      if (y) window.setTimeout(() => document.querySelector('.app')?.scrollTo({ top: y }), 60);
+    }
+  } catch { /* ignoré */ }
   // Raccourcis de l'icône d'app : ?tab=impots, ?action=scan
   const q = new URLSearchParams(window.location.search);
   const tab = q.get('tab');
@@ -92,8 +104,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     } catch { /* ignoré */ }
   }, [s]);
 
+  // Thème : sur iPhone en app installée, la barre d'état (heure, batterie) ne change de couleur
+  // qu'au chargement. On recharge donc l'app en revenant exactement au même endroit.
+  const firstMode = useRef(true);
   useEffect(() => {
     applyTheme(s.mode);
+    if (firstMode.current) { firstMode.current = false; return; }
+    if (isIos() && isStandalone()) {
+      try {
+        const out: Record<string, unknown> = {};
+        for (const k of PERSISTED) out[k] = s[k];
+        localStorage.setItem(KEY, JSON.stringify(out));
+        sessionStorage.setItem(RESUME, JSON.stringify({ at: Date.now(), tab: s.tab, month: s.month, sheet: s.sheet, scroll: document.querySelector('.app')?.scrollTop ?? 0 }));
+      } catch { /* ignoré */ }
+      window.location.reload();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.mode]);
 
   const value = useMemo(() => ({ s, set, flash }), [s, set, flash]);
