@@ -23,6 +23,8 @@
           document.querySelector('meta[name="theme-color"]').content = '#16171B';
           document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content = 'black';
         }
+        var r = JSON.parse(sessionStorage.getItem('signal:resume') || 'null');
+        if (r && Date.now() - r.at < 10000) document.documentElement.classList.add('resuming');
       } catch (e) {}
     </script>
     <meta name="format-detection" content="telephone=no" />

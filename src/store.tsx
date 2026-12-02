@@ -65,8 +65,10 @@ function initial(): State {
     sessionStorage.removeItem(RESUME);
     if (r && Date.now() - r.at < 10_000) {
       base.tab = r.tab; base.month = r.month; base.sheet = r.sheet; base.locked = false;
-      const y = Number(r.scroll) || 0;
-      if (y) window.setTimeout(() => document.querySelector('.app')?.scrollTo({ top: y }), 60);
+      const w = window as Window & { __resumeScroll?: number; __resumeSheetScroll?: number; __resuming?: boolean };
+      w.__resumeScroll = Number(r.scroll) || 0;
+      w.__resumeSheetScroll = Number(r.sheetScroll) || 0;
+      w.__resuming = true;
     }
   } catch { /* ignoré */ }
   // Raccourcis de l'icône d'app : ?tab=impots, ?action=scan
@@ -115,9 +117,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const out: Record<string, unknown> = {};
         for (const k of PERSISTED) out[k] = s[k];
         localStorage.setItem(KEY, JSON.stringify(out));
-        sessionStorage.setItem(RESUME, JSON.stringify({ at: Date.now(), tab: s.tab, month: s.month, sheet: s.sheet, scroll: document.querySelector('.app')?.scrollTop ?? 0 }));
+        sessionStorage.setItem(RESUME, JSON.stringify({ at: Date.now(), tab: s.tab, month: s.month, sheet: s.sheet, scroll: document.querySelector('.app')?.scrollTop ?? 0, sheetScroll: document.querySelector('.sheet-body')?.scrollTop ?? 0 }));
       } catch { /* ignoré */ }
-      window.location.reload();
+      // Fondu vers la couleur du nouveau thème, puis rechargement (rien ne « saute » à l'écran).
+      const veil = document.createElement('div');
+      veil.style.cssText = `position:fixed;inset:0;z-index:9999;background:${s.mode === 'sombre' ? '#16171B' : '#F3F1EC'};opacity:0;transition:opacity .18s ease`;
+      document.body.appendChild(veil);
+      requestAnimationFrame(() => { veil.style.opacity = '1'; });
+      window.setTimeout(() => window.location.reload(), 200);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.mode]);

@@ -252,3 +252,7 @@ input[type="range"] { display: block; width: 100%; accent-color: var(--blue); }
 @media (min-width: 900px) { .chart { height: 260px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Retour après changement de thème (iPhone) : on part de la couleur du thème et on révèle l'écran en fondu, sans rejouer les animations */
+html.resuming body::after { content: ''; position: fixed; inset: 0; z-index: 9999; background: var(--bg); pointer-events: none; animation: veil-out .3s ease .12s forwards; }
+@keyframes veil-out { to { opacity: 0; visibility: hidden; } }

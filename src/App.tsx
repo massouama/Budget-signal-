@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { MONTHS, PROFILE } from './data/budget';
 import { useStore, type Tab } from './store';
 import { Icon, type IconName } from './components/Icon';
@@ -25,6 +25,14 @@ export default function App() {
   const goTab = (t: Tab) => { set({ tab: t }); document.querySelector('.app')?.scrollTo({ top: 0 }); };
 
   useEffect(() => { document.title = `${title} · Signal`; }, [title]);
+
+  // Après un changement de thème sur iPhone : remet la page exactement où elle était, avant l'affichage.
+  useLayoutEffect(() => {
+    const w = window as Window & { __resumeScroll?: number; __resumeSheetScroll?: number };
+    if (w.__resumeScroll) { document.querySelector('.app')?.scrollTo({ top: w.__resumeScroll }); w.__resumeScroll = 0; }
+    if (w.__resumeSheetScroll) { document.querySelector('.sheet-body')?.scrollTo({ top: w.__resumeSheetScroll }); w.__resumeSheetScroll = 0; }
+    window.setTimeout(() => { document.documentElement.classList.remove('resuming'); (window as Window & { __resuming?: boolean }).__resuming = false; }, 700);
+  }, []);
 
   // Reverrouille quand on revient dans l'app après plus d'une minute ailleurs.
   useEffect(() => {

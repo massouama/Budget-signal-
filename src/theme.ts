@@ -16,7 +16,9 @@ function replaceMeta(name: string, content: string) {
 export function applyTheme(mode: Mode) {
   const dark = mode === 'sombre';
   const bg = dark ? '#16171B' : '#F3F1EC';
-  document.documentElement.className = mode;
+  const root = document.documentElement.classList;
+  root.remove('clair', 'sombre');
+  root.add(mode);
   document.documentElement.style.backgroundColor = bg;
   replaceMeta('theme-color', bg);
   replaceMeta('apple-mobile-web-app-status-bar-style', dark ? 'black' : 'default');

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { ALERTS, CAL, PROFILE, SAVINGS } from '../data/budget';
 import { fmt } from '../lib/format';
 import { useStore, type NotifKey, type Source } from '../store';
@@ -8,6 +8,12 @@ import { CalList } from '../screens/Mois';
 import { useDialog, useMonth, useSwipeDown } from '../hooks';
 import { InstallRow } from '../components/Install';
 import { SecurityRow } from './Security';
+
+/** Vrai si la feuille réapparaît après un changement de thème : on ne rejoue pas son animation d'ouverture. */
+function useNoReplay() {
+  const [still] = useState(() => !!(window as Window & { __resuming?: boolean }).__resuming);
+  return still ? { animation: 'none' } : undefined;
+}
 
 /** Poignée en haut de la feuille : on la tire vers le bas pour fermer (un toucher ferme aussi). */
 export function Grabber({ onClose }: { onClose: () => void }) {
@@ -33,6 +39,7 @@ export function AlertSheet() {
   const ref = useDialog(close);
   const scrimRef = useRef<HTMLDivElement>(null);
   useSwipeDown(ref, scrimRef, close);
+  const still = useNoReplay();
   if (!s.alert) return null;
   const a = ALERTS[s.alert];
   const max = Math.max(...a.series);
@@ -41,8 +48,8 @@ export function AlertSheet() {
 
   return (
     <>
-      <div ref={scrimRef} className="scrim" onClick={close} />
-      <section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="alert-title" className="sheet card-sheet" style={{ display: 'flex', flexDirection: 'column', outline: 'none' }}>
+      <div ref={scrimRef} className="scrim" onClick={close} style={still} />
+      <section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="alert-title" className="sheet card-sheet" style={{ display: 'flex', flexDirection: 'column', outline: 'none', ...still }}>
         <Grabber onClose={close} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44, marginTop: 4 }}>
           <span style={{ width: 44 }} />
@@ -95,11 +102,12 @@ export function FullSheet() {
   const ref = useDialog(close);
   const scrimRef = useRef<HTMLDivElement>(null);
   useSwipeDown(ref, scrimRef, close);
+  const still = useNoReplay();
   if (!s.sheet) return null;
   return (
     <>
-      <div ref={scrimRef} className="scrim" onClick={close} />
-      <section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="sheet-title" className="sheet" style={{ outline: 'none' }}>
+      <div ref={scrimRef} className="scrim" onClick={close} style={still} />
+      <section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="sheet-title" className="sheet" style={{ outline: 'none', ...still }}>
         <Grabber onClose={close} />
         <div className="sheet-head grab-zone-head">
           <span style={{ width: 56 }} />
