@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { AlertId } from './data/budget';
 import type { Period, TrendCat } from './data/trends';
 import type { EcoSeg } from './data/eco';
+import { applyTheme } from './theme';
 
 export type Tab = 'mois' | 'tend' | 'impots' | 'eco';
 export type Sheet = 'syn' | 'cal' | 'ep' | 'prof' | null;
@@ -87,9 +88,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [s]);
 
   useEffect(() => {
-    document.documentElement.className = s.mode;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.mode === 'sombre' ? '#16171B' : '#F3F1EC');
-    document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.setAttribute('content', s.mode === 'sombre' ? 'black' : 'default');
+    applyTheme(s.mode);
   }, [s.mode]);
 
   const value = useMemo(() => ({ s, set, flash }), [s, set, flash]);
