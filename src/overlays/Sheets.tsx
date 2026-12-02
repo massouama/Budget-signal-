@@ -1,12 +1,21 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { ALERTS, CAL, PROFILE, SAVINGS } from '../data/budget';
 import { fmt } from '../lib/format';
 import { useStore, type NotifKey, type Source } from '../store';
 import { Icon } from '../components/Icon';
 import { Chevron, Label, Progress, Sep, Stepper } from '../components/ui';
 import { CalList } from '../screens/Mois';
-import { useDialog, useMonth } from '../hooks';
+import { useDialog, useMonth, useSwipeDown } from '../hooks';
 import { InstallRow } from '../components/Install';
+
+/** Poignée en haut de la feuille : on la tire vers le bas pour fermer (un toucher ferme aussi). */
+export function Grabber({ onClose }: { onClose: () => void }) {
+  return (
+    <button onClick={onClose} aria-label="Fermer" className="grab-zone">
+      <span aria-hidden="true" className="grabber" />
+    </button>
+  );
+}
 
 export function CloseX({ onClick }: { onClick: () => void }) {
   return (
@@ -21,6 +30,8 @@ export function AlertSheet() {
   const { s, set } = useStore();
   const close = () => set({ alert: null });
   const ref = useDialog(close);
+  const scrimRef = useRef<HTMLDivElement>(null);
+  useSwipeDown(ref, scrimRef, close);
   if (!s.alert) return null;
   const a = ALERTS[s.alert];
   const max = Math.max(...a.series);
@@ -29,13 +40,14 @@ export function AlertSheet() {
 
   return (
     <>
-      <div className="scrim" onClick={close} />
+      <div ref={scrimRef} className="scrim" onClick={close} />
       <section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="alert-title" className="sheet card-sheet" style={{ display: 'flex', flexDirection: 'column', outline: 'none' }}>
-        <div className="grabber" />
+        <Grabber onClose={close} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44, marginTop: 4 }}>
           <span style={{ width: 44 }} />
           <span className="fn strong" style={{ color: tint }}>{a.tag}</span>
-          <CloseX onClick={close} />
+          <span className="desk-only"><CloseX onClick={close} /></span>
+          <span className="mob-only" style={{ width: 44 }} />
         </div>
         <h2 id="alert-title" className="t1 pre center" style={{ marginTop: 8 }}>{a.title}</h2>
         <p className="bd sec center" style={{ margin: '8px 8px 0' }}>{a.body}</p>
@@ -80,16 +92,19 @@ export function FullSheet() {
   const { s, set } = useStore();
   const close = () => set({ sheet: null });
   const ref = useDialog(close);
+  const scrimRef = useRef<HTMLDivElement>(null);
+  useSwipeDown(ref, scrimRef, close);
   if (!s.sheet) return null;
   return (
     <>
-      <div className="scrim" onClick={close} />
+      <div ref={scrimRef} className="scrim" onClick={close} />
       <section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="sheet-title" className="sheet" style={{ outline: 'none' }}>
-        <div className="grabber" />
-        <div className="sheet-head">
+        <Grabber onClose={close} />
+        <div className="sheet-head grab-zone-head">
           <span style={{ width: 56 }} />
           <h2 id="sheet-title" className="hl">{TITLES[s.sheet]}</h2>
-          <button onClick={close} className="hl link" style={{ width: 56, height: 44, textAlign: 'right' }}>OK</button>
+          <button onClick={close} className="hl link desk-only" style={{ width: 56, height: 44, textAlign: 'right' }}>OK</button>
+          <span className="mob-only" style={{ width: 56 }} />
         </div>
         <div className="sheet-body"><div className="inner">
           {s.sheet === 'syn' && <Synthese />}
