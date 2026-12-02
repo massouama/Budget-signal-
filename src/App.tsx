@@ -28,7 +28,7 @@ export default function App() {
   const title = s.tab === 'mois' ? MONTHS[s.month].label : TITLES[s.tab];
   const goTab = (t: Tab) => { set({ tab: t }); document.querySelector('.app')?.scrollTo({ top: 0 }); };
 
-  useEffect(() => { document.title = `${title} · Signal`; }, [title]);
+  useEffect(() => { document.title = `${title} · Budget Signal`; }, [title]);
 
   // Après un changement de thème sur iPhone : remet la page exactement où elle était, avant l'affichage.
   useLayoutEffect(() => {
@@ -67,7 +67,7 @@ export default function App() {
       {/* Ordinateur : barre du haut */}
       <header className="topnav">
         <div className="in">
-          <div className="brand"><i aria-hidden="true"><Icon name="pulse" size={18} sw={2.6} /></i>Signal</div>
+          <div className="brand"><i aria-hidden="true"><Icon name="pulse" size={18} sw={2.6} /></i>Budget Signal</div>
           <nav aria-label="Navigation principale">
             <div className="seg">
               {TABS.map((t) => <button key={t.id} aria-pressed={s.tab === t.id} aria-current={s.tab === t.id ? 'page' : undefined} onClick={() => goTab(t.id)}>{t.label}</button>)}

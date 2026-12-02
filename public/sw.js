@@ -1,5 +1,5 @@
 /* Signal — service worker : l'app s'ouvre même sans réseau. */
-const CACHE = 'signal-v3';
+const CACHE = 'signal-v4';
 
 const CORE = ['./', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 

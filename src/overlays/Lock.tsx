@@ -48,7 +48,7 @@ export function LockScreen({ waitFor = false }: { waitFor?: boolean }) {
   return (
     <section role="dialog" aria-modal="true" aria-labelledby="lock-title" className="lock">
       <img src="./icons/icon-192.png" alt="" width={64} height={64} style={{ borderRadius: 16 }} />
-      <h1 id="lock-title" className="t2" style={{ marginTop: 20 }}>Signal est verrouillé</h1>
+      <h1 id="lock-title" className="t2" style={{ marginTop: 20 }}>Budget Signal est verrouillé</h1>
       <p className="sh sec" style={{ marginTop: 6, maxWidth: 280 }}>
         {failed ? 'Non reconnu. Réessayez.' : `Utilisez ${lockLabel() === 'Face ID' ? 'Face ID' : 'votre empreinte ou votre visage'} pour ouvrir l’app.`}
       </p>
@@ -60,7 +60,7 @@ export function LockScreen({ waitFor = false }: { waitFor?: boolean }) {
         Déverrouiller
       </button>
       <button onClick={reset} className="fn sec" style={{ position: 'absolute', bottom: 'calc(24px + var(--sab))', left: 0, right: 0, height: 44, textAlign: 'center' }}>
-        <Icon name="info" size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />Problème ? Réinitialiser Signal sur cet appareil
+        <Icon name="info" size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />Problème ? Réinitialiser Budget Signal sur cet appareil
       </button>
     </section>
   );

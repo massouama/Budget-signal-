@@ -22,7 +22,7 @@ export function Onboarding() {
   };
 
   return (
-    <section role="dialog" aria-modal="true" aria-label={editing ? 'Modifier mes réponses' : 'Présentation de Signal'} className="onb">
+    <section role="dialog" aria-modal="true" aria-label={editing ? 'Modifier mes réponses' : 'Présentation de Budget Signal'} className="onb">
       <div className="in">
         <div style={{ height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           {step > 0 ? (
@@ -40,7 +40,7 @@ export function Onboarding() {
             <div className="center">
               <span aria-hidden="true" style={{ width: 72, height: 72, margin: '0 auto', borderRadius: 20, background: 'var(--btn)', color: 'var(--btnT)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="pulse" size={38} /></span>
               <h1 className="lt" style={{ marginTop: 24 }}>Votre argent,<br />expliqué simplement.</h1>
-              <p className="bd sec" style={{ margin: '12px 8px 0' }}>Signal lit vos dépenses, repère ce qui change et vous l'explique. Vous gardez toujours la main.</p>
+              <p className="bd sec" style={{ margin: '12px 8px 0' }}>Budget Signal lit vos dépenses, repère ce qui change et vous l'explique. Vous gardez toujours la main.</p>
               <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column', gap: 20, textAlign: 'left' }}>
                 <Feature icon="lines" tone="blue" title="Une synthèse claire" sub="Votre mois en quelques phrases" />
                 <Feature icon="bolt" tone="peach" title="Des alertes expliquées" sub="Pourquoi, et quoi vérifier" />
@@ -70,14 +70,14 @@ export function Onboarding() {
                   );
                 })}
               </div>
-              <p className="fn sec center" style={{ margin: '14px 16px 0' }}>Signal lit vos opérations. Il ne fait jamais de paiement ni de virement.</p>
+              <p className="fn sec center" style={{ margin: '14px 16px 0' }}>Budget Signal lit vos opérations. Il ne fait jamais de paiement ni de virement.</p>
             </div>
           )}
 
           {step === 2 && (
             <div className="center">
               <h1 className="lt">Votre budget<br />mensuel</h1>
-              <p className="bd sec" style={{ margin: '12px 8px 0' }}>Signal compare vos dépenses à ce montant.</p>
+              <p className="bd sec" style={{ margin: '12px 8px 0' }}>Budget Signal compare vos dépenses à ce montant.</p>
               <div style={{ marginTop: 36 }}>
                 <Stepper big value={fmt(s.budget)} onMinus={() => set({ budget: Math.max(2000, s.budget - 50) })} onPlus={() => set({ budget: Math.min(5000, s.budget + 50) })} />
               </div>

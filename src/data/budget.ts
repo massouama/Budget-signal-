@@ -119,7 +119,7 @@ export const CAL: CalEvent[] = [
   { top: '15', bottom: 'DÉC.', title: 'Assurance auto', sub: 'Échéance annuelle · 412 €', tone: 'lav' },
   { top: '24', bottom: 'DÉC.', title: "Fêtes de fin d'année", sub: "L'an dernier : +820 € au-dessus du budget", tone: 'peach' },
   { top: 'Janv.', bottom: '2027', title: "Soldes d'hiver", sub: "L'an dernier : dans le budget", tone: 'mint' },
-  { top: 'Avr.', bottom: '2027', title: 'Déclaration des revenus 2026', sub: 'Signal prépare votre estimation', tone: 'blue' },
+  { top: 'Avr.', bottom: '2027', title: 'Déclaration des revenus 2026', sub: 'Budget Signal prépare votre estimation', tone: 'blue' },
   { top: 'Sept.', bottom: '2027', title: 'Rentrée', sub: "L'an dernier : +390 € au-dessus du budget", tone: 'peach' },
   { top: 'Sept.', bottom: '2027', title: 'Nouveau taux de prélèvement', sub: 'Issu de votre déclaration de printemps', tone: 'blue' },
   { top: 'Nov.', bottom: '2027', title: "Régularisation d'énergie", sub: 'Cette année : 318 €', tone: 'peach' },

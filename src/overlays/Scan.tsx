@@ -53,7 +53,7 @@ export function Scan() {
 
         {!done && (
           <div className="scan-bottom">
-            <p className="sh center" style={{ color: 'rgba(255,255,255,.85)' }}>Cadrez le ticket, Signal lit le reste.</p>
+            <p className="sh center" style={{ color: 'rgba(255,255,255,.85)' }}>Cadrez le ticket, Budget Signal lit le reste.</p>
             <button onClick={() => set({ scan: 'resultat' })} aria-label="Prendre la photo" className="shutter"><span aria-hidden="true" /></button>
           </div>
         )}

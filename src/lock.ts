@@ -26,8 +26,8 @@ export async function enrollBiometric(name: string): Promise<string | null> {
     const cred = await navigator.credentials.create({
       publicKey: {
         challenge: random(32),
-        rp: { name: 'Signal' },
-        user: { id: random(16), name: `Signal · ${name}`, displayName: name },
+        rp: { name: 'Budget Signal' },
+        user: { id: random(16), name: `Budget Signal · ${name}`, displayName: name },
         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
         authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
         timeout: 60000,

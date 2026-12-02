@@ -17,7 +17,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 
 /**
  * Animation à l'ouverture de l'app : un signal parcourt l'écran de gauche à droite,
- * puis se transforme en logo Signal.
+ * puis se transforme en logo Budget Signal.
  */
 export function Splash({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<'draw' | 'logo' | 'out'>('draw');
@@ -69,7 +69,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
         <span className="splash-tile">
           <svg width="44" height="44" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
-        <span className="splash-name">Signal</span>
+        <span className="splash-name">Budget Signal</span>
       </div>
     </div>
   );

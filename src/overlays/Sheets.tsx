@@ -83,7 +83,7 @@ export function AlertSheet() {
             <Icon name="warn" size={18} style={{ color: 'var(--peach)', flex: '0 0 18px' }} />{a.verify}
           </div>
         </div>
-        <p className="fn sec center" style={{ marginTop: 14 }}>Signal explique, vous décidez. Aucune action n’est faite à votre place.</p>
+        <p className="fn sec center" style={{ marginTop: 14 }}>Budget Signal explique, vous décidez. Aucune action n’est faite à votre place.</p>
         <div style={{ marginTop: 16, display: 'flex', gap: 10 }}>
           <button onClick={markSeen} className="btn primary">Compris</button>
           <button onClick={close} className="btn soft">Me le rappeler</button>
@@ -131,10 +131,10 @@ function Synthese() {
   const { mo } = useMonth();
   return (
     <>
-      <p className="fn sec center">{mo.label} 2026 · rédigée par Signal</p>
+      <p className="fn sec center">{mo.label} 2026 · rédigée par Budget Signal</p>
       <p className="t1 pre center" style={{ margin: '8px 0 20px' }}>{mo.statement}</p>
       {mo.syn(s.budget).map((p) => <p key={p} className="bd" style={{ marginBottom: 14 }}>{p}</p>)}
-      <Disclaimer>Signal explique, vous décidez. Ce résumé ne remplace pas votre jugement et ne prend aucune action.</Disclaimer>
+      <Disclaimer>Budget Signal explique, vous décidez. Ce résumé ne remplace pas votre jugement et ne prend aucune action.</Disclaimer>
     </>
   );
 }

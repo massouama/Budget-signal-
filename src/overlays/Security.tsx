@@ -41,7 +41,7 @@ export function SecurityRow() {
             className="switch" onClick={toggle} style={{ opacity: avail === false ? 0.4 : 1 }}><span /></button>
         </div>
       </div>
-      <p className="fn sec note">Votre visage ou votre empreinte restent sur votre téléphone : Signal ne les voit jamais.</p>
+      <p className="fn sec note">Votre visage ou votre empreinte restent sur votre téléphone : Budget Signal ne les voit jamais.</p>
     </>
   );
 }

@@ -20,7 +20,7 @@ export function InstallCard() {
   if (s.installHidden || mode === 'installed' || mode === 'none') return null;
 
   const install = async () => {
-    if (mode === 'prompt') { if (await promptInstall()) flash('Signal est installé'); }
+    if (mode === 'prompt') { if (await promptInstall()) flash('Budget Signal est installé'); }
     else setHowto(!howto);
   };
 
@@ -29,7 +29,7 @@ export function InstallCard() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <img src="./icons/icon-192.png" alt="" width={38} height={38} style={{ borderRadius: 9, flex: '0 0 38px' }} />
         <span style={{ flex: '1 1 auto', minWidth: 0 }}>
-          <span className="sh strong" style={{ display: 'block' }}>Installer Signal</span>
+          <span className="sh strong" style={{ display: 'block' }}>Installer Budget Signal</span>
           <span className="fn sec" style={{ display: 'block' }}>Plein écran, même hors ligne</span>
         </span>
         <button onClick={install} className="sh" style={{ flex: '0 0 auto', height: 32, padding: '0 14px', borderRadius: 999, background: 'var(--btn)', color: 'var(--btnT)', fontWeight: 600 }}>
@@ -69,9 +69,9 @@ export function InstallRow() {
             <span>Installée sur l’écran d’accueil</span><Icon name="check" size={18} sw={2.6} style={{ color: 'var(--mint)' }} />
           </div>
         ) : (
-          <button onClick={async () => { if (mode === 'prompt') { if (await promptInstall()) flash('Signal est installé'); } else setHowto(!howto); }}
+          <button onClick={async () => { if (mode === 'prompt') { if (await promptInstall()) flash('Budget Signal est installé'); } else setHowto(!howto); }}
             className="link" style={{ display: 'block', width: '100%', padding: '14px 16px', fontWeight: 400 }}>
-            Installer Signal sur l’écran d’accueil
+            Installer Budget Signal sur l’écran d’accueil
           </button>
         )}
       </div>
