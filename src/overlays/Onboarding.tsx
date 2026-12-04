@@ -24,6 +24,8 @@ export function Onboarding() {
   return (
     <section role="dialog" aria-modal="true" aria-label={editing ? 'Modifier mes réponses' : 'Présentation de Budget Signal'} className="onb">
       <div className="in">
+        <OnbSide step={step} editing={editing} />
+        <div className="onb-main">
         <div style={{ height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           {step > 0 ? (
             <button onClick={() => set({ onb: step - 1 })} className="bd link" style={{ height: 44, display: 'flex', alignItems: 'center', gap: 4, fontWeight: 400, marginLeft: -6 }}>
@@ -90,7 +92,8 @@ export function Onboarding() {
         <div aria-hidden="true" style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 20 }}>
           {[0, 1, 2].map((i) => <span key={i} style={{ width: i === step ? 22 : 8, height: 8, borderRadius: 999, background: i === step ? 'var(--text)' : 'var(--track)', transition: 'width .2s' }} />)}
         </div>
-        <button onClick={next} className="btn primary" style={{ flex: '0 0 52px', height: 52 }}>{step < 2 ? 'Continuer' : editing ? 'Enregistrer' : 'Commencer'}</button>
+        <button onClick={next} className="btn primary onb-cta" style={{ flex: '0 0 52px', height: 52 }}>{step < 2 ? 'Continuer' : editing ? 'Enregistrer' : 'Commencer'}</button>
+        </div>
       </div>
     </section>
   );
@@ -102,5 +105,44 @@ function Feature({ icon, tone, title, sub }: { icon: 'lines' | 'bolt' | 'calenda
       <Tile icon={icon} tone={tone} size="lg" />
       <span><span className="hl" style={{ display: 'block' }}>{title}</span><span className="sh sec" style={{ display: 'block' }}>{sub}</span></span>
     </div>
+  );
+}
+
+const STEPS = ['Bienvenue', 'Source des données', 'Budget mensuel'];
+
+/** Panneau de gauche, sur ordinateur uniquement : la marque, un aperçu de l'app et les étapes. */
+function OnbSide({ step, editing }: { step: number; editing: boolean }) {
+  return (
+    <aside className="onb-side" aria-hidden="true">
+      <div className="onb-brand">
+        <span className="onb-logo"><Icon name="pulse" size={20} sw={2.6} /></span>
+        Budget Signal
+      </div>
+
+      <div className="onb-preview">
+        <p className="fn sec">Novembre</p>
+        <p className="hl" style={{ marginTop: 2 }}>Un mois normal, sauf l’énergie.</p>
+        <p className="num" style={{ fontSize: 34, lineHeight: '40px', fontWeight: 600, marginTop: 10 }}>3 512<span style={{ fontSize: 17, color: 'var(--text2)', fontWeight: 500 }}> €</span></p>
+        <div className="bar" style={{ marginTop: 10 }}><i style={{ width: '88%', background: 'var(--blueS)' }} /></div>
+        <div className="onb-alert">
+          <Tile icon="bolt" tone="peach" />
+          <span style={{ flex: '1 1 auto', minWidth: 0 }}><span className="sh strong" style={{ display: 'block' }}>Énergie</span><span className="fn sec" style={{ display: 'block' }}>Régularisation annuelle</span></span>
+          <span className="sh num strong" style={{ color: 'var(--peach)' }}>+222 €</span>
+        </div>
+      </div>
+
+      <ol className="onb-steps">
+        {STEPS.map((label, i) => {
+          if (editing && i === 0) return null;
+          const state = i < step ? 'done' : i === step ? 'now' : 'next';
+          return (
+            <li key={label} className={state}>
+              <span className="onb-num">{state === 'done' ? <Icon name="check" size={12} sw={3.2} /> : i + (editing ? 0 : 1)}</span>
+              {label}
+            </li>
+          );
+        })}
+      </ol>
+    </aside>
   );
 }

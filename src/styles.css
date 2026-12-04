@@ -238,6 +238,29 @@ input[type="range"] { display: block; width: 100%; accent-color: var(--blue); }
 /* ───────── Présentation ───────── */
 .onb { position: fixed; inset: 0; z-index: 70; background: var(--bg); overflow-y: auto; }
 .onb .in { max-width: 440px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: max(24px, env(safe-area-inset-top)) 24px 40px; }
+.onb-main { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.onb-side { display: none; }
+@media (min-width: 900px) {
+  .onb { display: flex; align-items: center; justify-content: center; padding: 40px; }
+  .onb .in {
+    max-width: 1080px; width: 100%; min-height: min(680px, calc(100vh - 80px)); margin: auto; padding: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--surface); border-radius: 32px; overflow: hidden; box-shadow: inset 0 0 0 .5px var(--edge), var(--shadow);
+  }
+  .onb-main { padding: 36px 56px 44px; }
+  .onb-cta { width: 100%; }
+  .onb-side { display: flex; flex-direction: column; gap: 32px; padding: 40px 48px; background: var(--blueF); }
+  .onb-brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+  .onb-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--btn); color: var(--btnT); display: flex; align-items: center; justify-content: center; }
+  .onb-preview { order: 2; margin-top: auto; padding: 22px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 .5px var(--edge), var(--shadow); max-width: 380px; }
+  .onb-alert { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: .5px solid var(--line); }
+  .onb-steps { order: 1; list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .onb-steps li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: var(--text2); }
+  .onb-steps li.now { color: var(--text); font-weight: 600; }
+  .onb-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: var(--surface); box-shadow: inset 0 0 0 .5px var(--edge); }
+  .onb-steps li.now .onb-num { background: var(--btn); color: var(--btnT); box-shadow: none; }
+  .onb-steps li.done .onb-num { background: var(--mintF); color: var(--mint); box-shadow: none; }
+}
 
 /* ───────── Graphique tendances ───────── */
 .chart { position: relative; height: 180px; margin-top: 14px; }
